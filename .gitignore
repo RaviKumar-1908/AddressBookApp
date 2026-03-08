@@ -1,77 +1,82 @@
-# Java / JVM
-*.class
-*.jar
-*.war
-*.ear
-*.jmod
-
-# Build tools
+############################
+# Maven
+############################
 target/
-build/
-.gradle/
-.mvn/
-node_modules/
-module-info.java
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
 
-# IDE - Eclipse
-.metadata/
-.settings/
+############################
+# Maven Wrapper
+############################
+.mvn/wrapper/maven-wrapper.jar
+
+############################
+# Spring Boot
+############################
+HELP.md
+*.log
+logs/
+
+############################
+# STS / Eclipse
+############################
+.apt_generated
 .classpath
+.factorypath
 .project
+.settings
+.springBeans
+.sts4-cache
 bin/
 
-# IDE - IntelliJ IDEA
-.idea/
+############################
+# IntelliJ
+############################
+.idea
+*.iws
 *.iml
+*.ipr
 out/
 
-# IDE - VS Code
+############################
+# VS Code
+############################
 .vscode/
 
-# Logs & temp files
-*.log
-*.tmp
-*.temp
-*.bak
-*.old
-*.swp
+############################
+# NetBeans
+############################
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
 
-# Large / generated data files
-*.txt
-*.dat
-*.jpg
-*.bin
-*.out
-*.dump
-*.xml
-*.json
-*.csv
-*.ser
-*.tsv
-*.xlsx
-*.xls
-*.pdf
-*.zip
-*.rar
-*.7z
-*.tar
-*.gz
+############################
+# Build folders
+############################
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
 
-# OS generated files
+############################
+# OS files
+############################
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# Test / coverage
-coverage/
-*.exec
-*.lcov
+############################
+# Environment files
+############################
+.env
+.env.*
 
-# Secrets / configs
-*.env
-*.properties
-*.keystore
-*.jks
-*.pem
-*.crt
-*.key
+############################
+# Logs
+############################
+*.log
