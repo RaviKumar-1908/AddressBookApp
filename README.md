@@ -375,6 +375,7 @@
   - The AddressBook system can now retrieve contacts from the database based on a given date range using JDBC queries.
 
 ---
+
 - 🧩 **UC19 – Retrieve Contact Counts by City or State from Database :**
   - Enhances the AddressBook system to retrieve and compute the number of contacts stored in the database grouped by city and state, while introducing DTO-based data transfer for API responses.
 
@@ -387,7 +388,7 @@
   - Reused the existing JDBC database connectivity and `ContactRepository` to retrieve contacts from the database.
   - Implemented grouping and counting logic in the service layer using Java Streams with `groupingBy()` and `counting()`.
   - Added REST endpoints in `AddressBookController`:
-   ```
+    ```
     GET /addressbooks/db/count/city
     GET /addressbooks/db/count/state
     ```
@@ -400,6 +401,7 @@
   - The API now uses a DTO layer, improving separation between external API data and internal domain models.
 
 ---
+
 - 🧩 **UC20 – Add Contact to Database Using JDBC :**
   - Enhances the AddressBook system to support inserting new contact records directly into the database using JDBC.
 
@@ -412,7 +414,7 @@
   - Implemented transaction management using `setAutoCommit(false)`, `commit()`, and `rollback()` to ensure database consistency.
   - Added a service method in `AddressBookService` to handle contact insertion through the repository layer.
   - Added a REST endpoint in `AddressBookController`:
-   ```
+    ```
     POST /addressbooks/db/add-contact
     ```
   - Added unit tests to verify successful database insertion and correct interaction with the repository layer.
@@ -421,7 +423,8 @@
   - The AddressBook system can now insert new contact records into the database using JDBC with proper transaction management and layered architecture support.
 
 ---
- - 🧩 **UC21 – Add Multiple Contacts to Database Using Multithreading :**
+
+- 🧩 **UC21 – Add Multiple Contacts to Database Using Multithreading :**
   - Enhances the AddressBook system to support inserting multiple contact records into the database concurrently using multithreading.
 
   **Purpose**
@@ -433,7 +436,7 @@
   - Reused the existing `addContact()` method in `ContactRepository` to perform JDBC database insertion.
   - Implemented a service method in `AddressBookService` to create and manage multiple threads, each responsible for inserting one contact into the database.
   - Added a REST endpoint in `AddressBookController`:
-     ```
+    ```
     POST /addressbooks/db/add-multiple
     ```
   - Added tests to verify successful insertion of multiple contacts and ensure all threads complete execution before returning the response.
@@ -464,8 +467,26 @@
 
 ---
 
-- 🧩 **UC23 – Store Address Book in Database :**  
-  _Pending implementation._
+- 🧩 **UC23 – Add Contacts to JSON Server using REST Assured :**
+  - Enhances the AddressBook system to support adding new contact records to an external JSON server through REST API calls executed from automated tests.
+
+  **Purpose**
+  - Enable the system to create new contact entries in a REST-based data source.
+  - Demonstrate how REST Assured can be used to send POST requests and validate responses.
+
+  **Implementation**
+  - Used the **json-server** mock REST API running on **port 3000** with a `db.json` file storing contact records.
+  - Implemented a REST Assured test that sends a **POST request** to:
+    ```
+    POST /contacts
+    ```
+  - Sent contact data in JSON format using `contentType("application/json")` and a request body.
+  - Verified the server response using HTTP status **201 Created** and validated the returned JSON response.
+
+  **Outcome**
+  - The AddressBook system can now add new contact records to an external JSON server through REST API calls executed from automated tests, enabling verification of contact creation functionality.
+
+---
 
 - 🧩 **UC24 – Retrieve Contacts from Database :**  
   _Pending implementation._
@@ -568,7 +589,7 @@ mvnw spring-boot:run
 │                   ├── 📄 AddressBookApplicationTests.java
 │                   ├── 📄 ContactTest.java
 │                   ├── 📄 AddressBookServiceTest.java
-│                   └── 📄 ContactRepositoryTest.java
+│                   ├── 📄 ContactRepositoryTest.java
 │                   └── 📄 AddressBookJsonServerTest.java
 │
 ├── ⚙️ pom.xml
